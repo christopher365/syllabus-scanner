@@ -1,0 +1,10 @@
+# Ignore the virtual environment (it's too big and Mac-specific)
+venv/
+
+# Ignore the secrets (CRITICAL)
+.env
+
+# Ignore compiled python files (clutter)
+__pycache__/
+*.pyc
+.DS_Store

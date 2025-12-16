@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Syllabus Scanner</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; text-align: center; }
+        /* Making the file input look nice */
+        .upload-box { border: 2px dashed #ccc; padding: 40px; margin: 20px 0; border-radius: 10px; }
+        .upload-box:hover { border-color: #007bff; background: #f8f9fa; }
+        button { padding: 12px 24px; background-color: #007bff; color: white; border: none; cursor: pointer; font-size: 16px; border-radius: 5px;}
+        button:hover { background-color: #0056b3; }
+        #result { margin-top: 20px; padding: 20px; background-color: #f0f0f0; border-radius: 5px; text-align: left; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+
+    <h1>📚 Syllabus Scanner</h1>
+    <p>Upload your course PDF to extract dates automatically.</p>
+
+    <div class="upload-box">
+        <input type="file" id="syllabusFile" accept=".pdf">
+    </div>
+    
+    <button onclick="uploadAndScan()">Scan PDF</button>
+
+    <div id="result">Results will appear here...</div>
+
+    <script>
+        async function uploadAndScan() {
+            const fileInput = document.getElementById('syllabusFile');
+            const file = fileInput.files[0];
+            const resultDiv = document.getElementById('result');
+
+            if (!file) {
+                alert("Please select a file first!");
+                return;
+            }
+
+            resultDiv.innerText = "⏳ Reading PDF & Scanning...";
+
+            // 1. Prepare the File for transport
+            // We use 'FormData' because we are sending a file, not just text
+            const formData = new FormData();
+            formData.append('file', file);
+
+            // 2. Send to Python
+            const response = await fetch('/scan', {
+                method: 'POST',
+                // Note: We do NOT set Content-Type here; the browser does it automatically for files
+                body: formData
+            });
+
+            const data = await response.json();
+            resultDiv.innerText = data.dates;
+        }
+    </script>
+
+</body>
+</html>
