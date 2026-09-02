@@ -24,7 +24,7 @@ Syllabus Scanner is a full-stack web application that uses Generative AI (Google
 1.  **Clone the repository**
 
     ```bash
-    git clone [https://github.com/YOUR_USERNAME/syllabus-scanner.git](https://github.com/YOUR_USERNAME/syllabus-scanner.git)
+    git clone [https://github.com/christopher365/syllabus-scanner.git](https://github.com/christopher365/syllabus-scanner.git)
     cd syllabus-scanner
     ```
 
